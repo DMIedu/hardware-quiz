@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Hardware MCQ Exam – DMI Computer Education</title>
+<style>
+:root{--blue:#0b4fa8;--blue2:#e8f0fc;--ok:#1a7f37;--okbg:#e6f4ea;--bad:#c62828;--badbg:#fdecea;--ink:#1d2433;--mut:#5b6474;--line:#dde3ec}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:#f4f6fa;color:var(--ink)}
+header{background:var(--blue);color:#fff;padding:18px 16px;text-align:center}
+header h1{margin:0;font-size:1.35rem}
+header p{margin:4px 0 0;opacity:.85;font-size:.9rem}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font-size:1rem}
+button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:600;cursor:pointer}
+button.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+button:disabled{opacity:.45;cursor:default}
+.rules{color:var(--mut);font-size:.93rem;line-height:1.6;padding-left:18px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.prog{flex:1;min-width:140px;height:8px;background:var(--blue2);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);width:0}
+.timer{font-weight:700;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.q{font-size:1.08rem;font-weight:600;line-height:1.45;margin:6px 0 14px}
+.tag{display:inline-block;font-size:.75rem;background:var(--blue2);color:var(--blue);padding:3px 8px;border-radius:20px;font-weight:600}
+.tag.new{background:#fff3e0;color:#b45309}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:9px;cursor:pointer;line-height:1.4}
+.opt:hover{border-color:var(--blue)}
+.opt.sel{border-color:var(--blue);background:var(--blue2)}
+.opt b{min-width:22px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:10px}
+.grid span{text-align:center;padding:7px 0;border-radius:6px;border:1px solid var(--line);font-size:.82rem;cursor:pointer;background:#fff}
+.grid span.done{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid span.cur{outline:2px solid #f59e0b}
+.score{font-size:2.6rem;font-weight:800;color:var(--blue);margin:6px 0}
+.grade{font-size:1.2rem;font-weight:700}
+.rv{border-left:4px solid var(--line);padding:10px 12px;margin:10px 0;background:#fafbfd;border-radius:0 8px 8px 0}
+.rv.ok{border-color:var(--ok)} .rv.bad{border-color:var(--bad)}
+.rv .a{font-size:.92rem;margin-top:4px}
+.good{color:var(--ok);font-weight:600}.wrong{color:var(--bad);font-weight:600}
+.hide{display:none}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td{padding:6px 4px;border-bottom:1px solid var(--line)}
+@media print{.bar,.nav,button{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Computer Hardware – MCQ Exam</h1>
+  <p>DMI Computer Education · Since 2008 · 80 Questions</p>
+</header>
+
+<!-- START -->
+<div class="wrap" id="start">
+  <div class="card">
+    <label for="sname">Student name</label>
+    <input id="sname" placeholder="Enter your full name" autocomplete="name">
+    <label for="sid">Student ID / Index No. (optional)</label>
+    <input id="sid" placeholder="e.g. DMI-2026-045">
+    <label for="branch">Branch</label>
+    <select id="branch">
+      <option value="">Select your branch</option>
+      <option>Jaffna</option><option>DMI Metro Campus</option><option>Nelliady</option><option>Chavakachcheri</option>
+      <option>Chunnakam</option><option>Kilinochchi</option><option>Sandilipay</option>
+    </select>
+    <ul class="rules">
+      <li><b style="color:var(--bad)">Deadline: Wednesday 2 December 2026, 10:30 AM.</b> Exams submitted after 10:30 AM lose <b>10 marks</b>.</li>
+      <li>80 multiple-choice questions · 1 mark each · choose <b>one</b> answer.</li>
+      <li>Time allowed: <b>80 minutes</b>. The exam submits automatically when time is up.</li>
+      <li>Questions and answer choices are shuffled for every student.</li>
+      <li>You can move back and forward and change answers before submitting.</li>
+      <li>Questions marked <span class="tag new">Modern</span> cover the latest hardware trends.</li>
+      <li>After submitting, show your result screen to your instructor (or take a screenshot).</li>
+    </ul>
+    <div id="err" style="color:var(--bad);font-weight:600;margin:6px 0"></div><button id="begin">Start Exam</button>
+  </div>
+</div>
+
+<!-- EXAM -->
+<div id="exam" class="hide">
+  <div class="bar">
+    <span id="count">Question 1 / 80</span>
+    <div class="prog"><i id="pbar"></i></div>
+    <span class="timer" id="timer">80:00</span>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <span class="tag" id="topic"></span>
+      <div class="q" id="qtext"></div>
+      <div id="opts"></div>
+      <div class="nav">
+        <button class="ghost" id="prev">◀ Previous</button>
+        <button id="next">Next ▶</button>
+      </div>
+    </div>
+    <div class="card">
+      <b>Question map</b> <span style="color:var(--mut);font-size:.85rem">(blue = answered)</span>
+      <div class="grid" id="grid"></div>
+      <div style="margin-top:14px;text-align:right"><button id="submit">Submit Exam</button></div>
+      <div id="confirmBox" class="hide" style="margin-top:12px;padding:14px;border:1px solid var(--blue);border-radius:10px;background:var(--blue2)"><div id="confirmMsg" style="font-weight:600;margin-bottom:10px"></div><button id="yes">Yes, submit</button> <button class="ghost" id="no">Go back</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="wrap hide" id="result">
+  <div class="card" style="text-align:center">
+    <div id="who" style="color:var(--mut)"></div>
+    <div class="score" id="score"></div>
+    <div class="grade" id="grade"></div>
+    <div id="when" style="color:var(--mut);font-size:.85rem;margin-top:6px"></div>
+  </div>
+  <div class="card">
+    <b>Marks by topic</b>
+    <table id="topics"></table>
+  </div>
+  <div class="card">
+    <b>Answer review</b>
+    <div style="margin:8px 0"><button class="ghost" id="onlyWrong">Show wrong answers only</button>
+    </div>
+    <div id="review"></div>
+  </div>
+</div>
+
+<script>
+// [question, [options], correctIndex, topic, modern?]
+const Q = [
+// ---- Computer Basics ----
+["A computer takes input, processes it, and gives output. What is processed data called?",["Information","Data","Software","Instruction"],0,"Computer Basics"],
+["What is an input device?",["A device that enters data and instructions into a computer","A device that shows results","A device that stores data permanently","A device that processes data"],0,"Computer Basics"],
+["Which of the following is NOT an input device?",["Printer","Mouse","Scanner","Keyboard"],0,"Computer Basics"],
+["A touchscreen on a smartphone acts as which type of device?",["Both input and output","Input only","Output only","Storage only"],0,"Computer Basics",1],
+["A webcam used for a Zoom class is an example of:",["An input device","An output device","A storage device","A processing device"],0,"Computer Basics",1],
+// ---- Memory & Storage ----
+["What is RAM?",["Temporary memory","Permanent memory","An output device","An optical disc"],0,"Memory & Storage"],
+["Which memory stores essential startup instructions permanently?",["ROM","RAM","Cache memory","Virtual memory"],0,"Memory & Storage"],
+["What is the purpose of cache memory?",["To help the CPU access frequently used data quickly","To store data permanently","To connect input devices","To display output"],0,"Memory & Storage"],
+["What is virtual memory?",["Part of the hard drive/SSD used as temporary RAM","Memory inside the monitor","A type of ROM chip","Memory stored on a CD"],0,"Memory & Storage"],
+["Which statement correctly compares memory and storage?",["Memory is fast but temporary; storage keeps data permanently","Memory is permanent; storage is temporary","Both lose data when power is off","Storage is always faster than memory"],0,"Memory & Storage"],
+["Google Drive and OneDrive are examples of:",["Cloud storage","Optical storage","Cache memory","Magnetic tape"],0,"Memory & Storage"],
+// ---- Types of Computers ----
+["Which computer is portable and has a built-in screen and battery?",["Laptop","Desktop","Server","Mainframe"],0,"Types of Computers"],
+["What is a supercomputer mainly used for?",["Weather forecasting and space research","Typing letters","Playing music","Printing receipts"],0,"Types of Computers"],
+["Which computer is used by banks and government offices to process huge amounts of data?",["Mainframe","Palmtop","Laptop","Personal computer"],0,"Types of Computers"],
+["What is the main purpose of a server?",["To store and share data with other computers in a network","To play games","To scan documents","To print photos"],0,"Types of Computers"],
+// ---- System Unit ----
+["What is the system unit?",["The main body of the computer that houses important components","The monitor","The keyboard","The printer"],0,"System Unit"],
+["What does the reset button do?",["Restarts the computer quickly","Turns the monitor off","Ejects the DVD","Connects to Wi-Fi"],0,"System Unit"],
+// ---- Motherboard ----
+["What is the motherboard?",["The main circuit board that connects all hardware parts","The brain of the computer","A storage device","An output device"],0,"Motherboard"],
+["What is the function of the CPU socket (processor interface)?",["To install the processor","To connect the monitor","To store data permanently","To connect the power supply"],0,"Motherboard"],
+["Which chip manages high-speed connections like CPU and RAM?",["North Bridge","South Bridge","BIOS chip","Sound chip"],0,"Motherboard"],
+["Which chip handles slower connections like USB and storage?",["South Bridge","North Bridge","GPU","ALU"],0,"Motherboard"],
+["How many pins does a modern main ATX power connector have?",["24","4","40","9"],0,"Motherboard"],
+["What does the BIOS do?",["Stores startup settings and system firmware","Stores temporary data","Connects the monitor","Supplies power"],0,"Motherboard"],
+["What is the purpose of the CMOS (BIOS) battery?",["To keep BIOS settings saved when the computer is off","To power the CPU","To power the hard drive","To charge the laptop"],0,"Motherboard"],
+["Modern computers have replaced the old BIOS with a newer firmware called:",["UEFI","DOS","NTFS","HDMI"],0,"Motherboard",1],
+// ---- Expansion Slots ----
+["Which is the fastest expansion slot used for modern graphics cards?",["PCI Express x16","AGP","ISA","PCI"],0,"Expansion Slots"],
+["Which slot was used for older graphics cards before PCIe?",["AGP","PCIe x16","M.2","SATA"],0,"Expansion Slots"],
+["Which very old slot was used for sound and network cards and is rarely used today?",["ISA","PCIe x16","M.2","USB"],0,"Expansion Slots"],
+// ---- Cards ----
+["What is the function of a sound card?",["To play and record audio","To connect to the internet","To store files","To show images on the monitor"],0,"Expansion Cards"],
+["On a sound card, the GREEN 3.5 mm jack is used for:",["Speakers or headphones (line out)","Microphone","Network cable","Printer"],0,"Expansion Cards"],
+["On a sound card, the PINK 3.5 mm jack is used for:",["Microphone","Speakers","Monitor","Keyboard"],0,"Expansion Cards"],
+["What does a Network Interface Card (NIC) do?",["Connects the computer to a network or the internet","Plays audio","Displays images","Stores data"],0,"Expansion Cards"],
+["Every network card has a unique hardware address called a:",["MAC address","Web address","Email address","BIOS address"],0,"Expansion Cards"],
+["A modem card connects a computer to the internet using:",["A telephone line (dial-up)","An HDMI cable","A SATA cable","A USB flash drive"],0,"Expansion Cards"],
+["What is the purpose of a graphics card (GPU)?",["To render images, video and 3D graphics","To store documents","To connect a printer","To supply power"],0,"Expansion Cards"],
+["The special memory on a graphics card is called:",["VRAM (Video RAM)","ROM","Cache","Virtual memory"],0,"Expansion Cards"],
+["Graphics built into the processor (not a separate card) is called:",["Integrated graphics","Dedicated graphics","A TV tuner","A sound chip"],0,"Expansion Cards"],
+["A TV Tuner card allows a computer to:",["Receive and display television signals","Print photos","Connect a keyboard","Increase RAM"],0,"Expansion Cards"],
+["Which card adds Wi-Fi and Bluetooth to a desktop computer?",["Wireless network card","Sound card","TV tuner card","Modem card"],0,"Expansion Cards",1],
+["Besides gaming, modern GPUs are heavily used for:",["Training and running AI models","Printing documents","Storing BIOS settings","Charging phones"],0,"Expansion Cards",1],
+// ---- Ports & New Technology ----
+["What is the PS/2 port (purple) used for?",["Connecting an older keyboard","Connecting a monitor","Connecting a printer","Connecting a network cable"],0,"Ports & New Technology"],
+["Which port is commonly used for wired internet / LAN connections?",["RJ45","HDMI","PS/2","VGA"],0,"Ports & New Technology"],
+["What is the speed of USB 2.0?",["480 Mbps","5 Gbps","20 Gbps","40 Gbps"],0,"Ports & New Technology"],
+["USB4 supports speeds of up to:",["40 Gbps","480 Mbps","1 Gbps","5 Gbps"],0,"Ports & New Technology",1],
+["Which USB connector is reversible and supports charging, data and video?",["USB-C","USB-A","Micro-USB","Mini-USB"],0,"Ports & New Technology",1],
+["What does HDMI stand for?",["High-Definition Multimedia Interface","High Data Memory Input","Home Digital Media Internet","Hard Disk Main Interface"],0,"Ports & New Technology"],
+["What is the main advantage of HDMI over the old VGA port?",["It carries digital video and audio in one cable","It is only for keyboards","It carries power for the CPU","It is slower but cheaper"],0,"Ports & New Technology",1],
+["HDMI 2.1 supports:",["8K at 60Hz and 4K at 120Hz","Only 720p","Audio only","Only 1080p at 30Hz"],0,"Ports & New Technology",1],
+["Which port is better for high-refresh-rate gaming monitors?",["DisplayPort","PS/2","Serial port","Parallel port"],0,"Ports & New Technology",1],
+["Which is the latest Wi-Fi standard that reduces the need for wired connections?",["Wi-Fi 7","Wi-Fi 3","Bluetooth 2.0","Infrared"],0,"Ports & New Technology",1],
+// ---- CPU ----
+["What was the first commercial microprocessor?",["Intel 4004","Intel 8086","AMD Athlon","Apple M1"],0,"Processor (CPU)"],
+["What does ALU stand for?",["Arithmetic Logic Unit","Advanced Logic Unit","Arithmetic Load Unit","Automatic Logic Unit"],0,"Processor (CPU)"],
+["What is the function of the Control Unit (CU)?",["To manage instructions and control data flow","To perform math only","To store files","To display output"],0,"Processor (CPU)"],
+["What are registers in a CPU?",["Small, very fast memory inside the CPU","A type of hard disk","An input device","An expansion slot"],0,"Processor (CPU)"],
+["What does clock speed (GHz) measure?",["How fast the CPU processes instructions","The number of cores","The size of the CPU","The amount of RAM"],0,"Processor (CPU)"],
+["In an LGA socket, where are the pins located?",["On the motherboard socket","On the processor","On the RAM","On the hard disk"],0,"Processor (CPU)"],
+["Which company makes Ryzen processors?",["AMD","Intel","Apple","IBM"],0,"Processor (CPU)"],
+["Apple's own processors used in MacBooks and iMacs are the:",["M-series (M1, M2, M3, M4…)","Core i7","Ryzen","Pentium"],0,"Processor (CPU)",1],
+["What is an NPU in a modern 'AI PC' (e.g. Intel Core Ultra)?",["Neural Processing Unit – speeds up AI tasks","Network Power Unit","New Printer Unit","Non-volatile Program Utility"],0,"Processor (CPU)",1],
+// ---- RAM ----
+["What does RAM stand for?",["Random Access Memory","Read Access Memory","Rapid Allocation Memory","Read-only Access Memory"],0,"RAM"],
+["How is RAM capacity measured?",["In gigabytes (GB)","In gigahertz (GHz)","In RPM","In watts"],0,"RAM"],
+["How is RAM speed measured?",["In MHz / MT/s","In GB","In RPM","In inches"],0,"RAM"],
+["What happens when RAM becomes full?",["The computer uses part of the HDD/SSD as virtual memory","The computer shuts down","The CPU stops","The internet is lost"],0,"RAM"],
+["Which is the latest RAM type used in new desktop and laptop computers?",["DDR5","DDR2","SDRAM","EDO RAM"],0,"RAM",1],
+// ---- Storage ----
+["The first hard disk drive (IBM 350 RAMAC, 1957) could store about:",["3.75 MB","3.75 GB","375 MB","1 TB"],0,"Hard Disk & SSD"],
+["HDD speed is measured in:",["RPM (revolutions per minute)","GHz","Mbps","Watts"],0,"Hard Disk & SSD"],
+["In an HDD, which part stores data magnetically?",["Platter (disk)","Actuator","Spindle","Circuit board"],0,"Hard Disk & SSD"],
+["Which HDD part moves the arm to the correct position?",["Actuator","Spindle","Platter","Cache"],0,"Hard Disk & SSD"],
+["What does an SSD use to store data?",["Flash memory chips","Spinning magnetic disks","Laser and optical disc","Magnetic tape"],0,"Hard Disk & SSD"],
+["Which of the following is NOT true about SSDs?",["They are slower than hard drives","They have no moving parts","They cost more per GB than HDDs","They have faster access times than HDDs"],0,"Hard Disk & SSD"],
+["How is an M.2 SSD installed?",["Directly on the motherboard M.2 slot, secured with a screw","With an IDE cable","In the 5.25-inch bay","Through the PS/2 port"],0,"Hard Disk & SSD"],
+["NVMe SSDs are fast because they connect through:",["PCI Express (PCIe)","IDE","Parallel port","Serial COM port"],0,"Hard Disk & SSD",1],
+["Which is the best choice for large storage at low cost per GB?",["HDD","M.2 NVMe SSD","RAM","Cache"],0,"Hard Disk & SSD"],
+// ---- Power & Drives ----
+["What does the PSU convert?",["High-voltage AC to low-voltage DC","Low-voltage DC to high-voltage AC","DC to radio signals","AC to light"],0,"Power, Drives & Cables"],
+["Which optical disc has the largest storage capacity?",["Blu-ray","DVD","CD","Floppy disk"],0,"Power, Drives & Cables"],
+["Which cable connects modern HDDs, SSDs and DVD drives to the motherboard?",["SATA","IDE","VGA","RJ45"],0,"Power, Drives & Cables"],
+// ---- Printers ----
+["Which printer uses toner (powder) and is best for printing many pages?",["Laser printer","Inkjet printer","Dot matrix printer","3D printer"],0,"Printers"],
+["Which printer needs no ink and is used for receipts and tickets?",["Thermal printer","Laser printer","Inkjet printer","Plotter"],0,"Printers"],
+["Which printer uses small pins and is noisy but good for invoices in banks?",["Dot matrix printer","Inkjet printer","Thermal printer","Laser printer"],0,"Printers"],
+["A 3D printer is used to:",["Create three-dimensional objects from plastic or other materials","Print bank receipts","Scan documents","Print on thermal paper"],0,"Printers",1]
+];
+</script>
+<script>
+const LETTERS="ABCD";
+const DEADLINE=new Date("2026-12-02T10:30:00+05:30"), LATE_PENALTY=10;
+let order=[],shuffled=[],answers=[],cur=0,timeLeft=80*60,tick=null,student={};
+const $=id=>document.getElementById(id);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+$("begin").onclick=()=>{
+  const n=$("sname").value.trim(), b=$("branch").value;
+  if(!n){$("err").textContent="Please enter your name.";return}
+  if(!b){$("err").textContent="Please select your branch.";return}
+  student={name:n,id:$("sid").value.trim(),branch:b,start:new Date()};
+  order=shuffle(Q.map((_,i)=>i));
+  shuffled=order.map(i=>{const q=Q[i];const idx=shuffle([0,1,2,3]);return{text:q[0],opts:idx.map(k=>q[1][k]),ans:idx.indexOf(q[2]),topic:q[3],modern:!!q[4]}});
+  answers=new Array(shuffled.length).fill(null);
+  $("start").classList.add("hide");$("exam").classList.remove("hide");
+  buildGrid();show(0);
+  tick=setInterval(()=>{timeLeft--;renderTimer();if(timeLeft<=0){clearInterval(tick);finish(true)}},1000);
+  window.onbeforeunload=()=>"Your exam is in progress.";
+};
+function renderTimer(){const m=Math.floor(timeLeft/60),s=timeLeft%60;const t=$("timer");t.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");t.classList.toggle("low",timeLeft<300)}
+function buildGrid(){const g=$("grid");g.innerHTML="";shuffled.forEach((_,i)=>{const s=document.createElement("span");s.textContent=i+1;s.onclick=()=>show(i);g.appendChild(s)})}
+function refreshGrid(){[...$("grid").children].forEach((s,i)=>{s.classList.toggle("done",answers[i]!==null);s.classList.toggle("cur",i===cur)});
+  const done=answers.filter(a=>a!==null).length;$("pbar").style.width=(done/shuffled.length*100)+"%"}
+function show(i){
+  cur=i;const q=shuffled[i];
+  $("count").textContent=`Question ${i+1} / ${shuffled.length}`;
+  $("topic").textContent=q.topic;
+  $("qtext").innerHTML=(q.modern?'<span class="tag new">Modern</span> ':"")+(i+1)+". "+q.text;
+  const box=$("opts");box.innerHTML="";
+  q.opts.forEach((o,k)=>{const d=document.createElement("div");d.className="opt"+(answers[i]===k?" sel":"");
+    d.innerHTML=`<b>${LETTERS[k]})</b><span></span>`;d.querySelector("span").textContent=o;
+    d.onclick=()=>{answers[i]=k;show(i)};box.appendChild(d)});
+  $("prev").disabled=i===0;$("next").textContent=i===shuffled.length-1?"Finish ▶":"Next ▶";
+  refreshGrid();
+}
+$("prev").onclick=()=>{if(cur>0)show(cur-1)};
+$("next").onclick=()=>{if(cur<shuffled.length-1)show(cur+1);else $("submit").click()};
+$("submit").onclick=()=>{const left=answers.filter(a=>a===null).length;
+  $("confirmMsg").textContent=left?`You have ${left} unanswered question(s). Submit anyway?`:"Submit your exam now?";
+  $("confirmBox").classList.remove("hide");$("confirmBox").scrollIntoView({behavior:"smooth",block:"center"})};
+$("no").onclick=()=>$("confirmBox").classList.add("hide");
+$("yes").onclick=()=>{clearInterval(tick);finish(false)};
+function finish(auto){
+  window.onbeforeunload=null;
+  let score=0;const tp={};
+  shuffled.forEach((q,i)=>{tp[q.topic]=tp[q.topic]||[0,0];tp[q.topic][1]++;if(answers[i]===q.ans){score++;tp[q.topic][0]++}});
+  const submitted=new Date(), late=submitted>DEADLINE, raw=score;
+  if(late) score=Math.max(0,score-LATE_PENALTY);
+  const pct=Math.round(score/shuffled.length*100);
+  const grade=pct>=75?"A – Distinction":pct>=65?"B – Merit":pct>=50?"C – Pass":"F – Not passed (re-sit)";
+  $("exam").classList.add("hide");$("result").classList.remove("hide");window.scrollTo(0,0);
+  $("who").textContent=`${student.name}${student.id?" · "+student.id:""} · ${student.branch}`;
+  $("score").textContent=`${score} / ${shuffled.length}  (${pct}%)`;
+  if(late){const n=document.createElement("div");n.style.cssText="color:var(--bad);font-weight:700;margin-top:6px";
+    n.textContent=`Late submission (after 10:30 AM, 2 Dec) – ${LATE_PENALTY} marks deducted. Raw score: ${raw} / ${shuffled.length}`;$("grade").after(n)}
+  $("grade").textContent=grade;$("grade").style.color=pct>=50?"var(--ok)":"var(--bad)";
+  const used=Math.round((80*60-timeLeft)/60);
+  $("when").textContent=`Submitted ${submitted.toLocaleString("en-GB",{timeZone:"Asia/Colombo"})} (Sri Lanka time) · Time used: ${used} min${auto?" · Auto-submitted (time up)":""}`;
+  $("topics").innerHTML=Object.entries(tp).map(([t,[a,b]])=>`<tr><td>${t}</td><td style="text-align:right"><b>${a}</b> / ${b}</td></tr>`).join("");
+  const rv=$("review");rv.innerHTML="";
+  shuffled.forEach((q,i)=>{const ok=answers[i]===q.ans;const d=document.createElement("div");d.className="rv "+(ok?"ok":"bad");
+    const mine=answers[i]===null?"Not answered":LETTERS[answers[i]]+") "+q.opts[answers[i]];
+    d.innerHTML=`<div><b>${i+1}.</b> <span class="qt"></span></div><div class="a">Your answer: <span class="${ok?"good":"wrong"} m"></span></div>${ok?"":'<div class="a">Correct answer: <span class="good c"></span></div>'}`;
+    d.querySelector(".qt").textContent=q.text;d.querySelector(".m").textContent=mine;
+    if(!ok)d.querySelector(".c").textContent=LETTERS[q.ans]+") "+q.opts[q.ans];
+    rv.appendChild(d)});
+}
+let onlyWrong=false;
+$("onlyWrong").onclick=()=>{onlyWrong=!onlyWrong;document.querySelectorAll(".rv.ok").forEach(e=>e.style.display=onlyWrong?"none":"");
+  $("onlyWrong").textContent=onlyWrong?"Show all answers":"Show wrong answers only"};
+</script>
+</body>
+</html>
