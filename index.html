@@ -61,8 +61,8 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}
   <div class="card">
     <label for="sname">Student name</label>
     <input id="sname" placeholder="Enter your full name" autocomplete="name">
-    <label for="sid">Student ID / Index No. (optional)</label>
-    <input id="sid" placeholder="e.g. DMI-2026-045">
+    <label for="sid">Registration Number</label>
+    <input id="sid" placeholder="e.g. DCA1980">
     <label for="branch">Branch</label>
     <select id="branch">
       <option value="">Select your branch</option>
@@ -76,7 +76,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}
       <li>Questions and answer choices are shuffled for every student.</li>
       <li>You can move back and forward and change answers before submitting.</li>
       <li>Questions marked <span class="tag new">Modern</span> cover the latest hardware trends.</li>
-      <li>After submitting, show your result screen to your instructor (or take a screenshot).</li>
+      <li>When you submit, your result is sent to DMI automatically. Do not close the page until you see “Result sent to DMI”.</li>
     </ul>
     <div id="err" style="color:var(--bad);font-weight:600;margin:6px 0"></div><button id="begin">Start Exam</button>
   </div>
@@ -115,6 +115,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}
     <div class="score" id="score"></div>
     <div class="grade" id="grade"></div>
     <div id="when" style="color:var(--mut);font-size:.85rem;margin-top:6px"></div>
+    <div id="saved" style="margin-top:10px;font-weight:700"></div>
   </div>
   <div class="card">
     <b>Marks by topic</b>
@@ -229,6 +230,7 @@ const Q = [
 <script>
 const LETTERS="ABCD";
 const DEADLINE=new Date("2026-12-02T10:30:00+05:30"), LATE_PENALTY=10;
+const SUBMIT_URL="https://script.google.com/macros/s/AKfycbyTtCcShfNlNG277sH_KTD911KuArLg_bbKHORIa1fSyA9Mor5WySCURuzbufLsT8P0/exec";
 let order=[],shuffled=[],answers=[],cur=0,timeLeft=80*60,tick=null,student={};
 const $=id=>document.getElementById(id);
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -236,6 +238,7 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 $("begin").onclick=()=>{
   const n=$("sname").value.trim(), b=$("branch").value;
   if(!n){$("err").textContent="Please enter your name.";return}
+  if(!$("sid").value.trim()){$("err").textContent="Please enter your registration number.";return}
   if(!b){$("err").textContent="Please select your branch.";return}
   student={name:n,id:$("sid").value.trim(),branch:b,start:new Date()};
   order=shuffle(Q.map((_,i)=>i));
@@ -286,6 +289,9 @@ function finish(auto){
   const used=Math.round((80*60-timeLeft)/60);
   $("when").textContent=`Submitted ${submitted.toLocaleString("en-GB",{timeZone:"Asia/Colombo"})} (Sri Lanka time) · Time used: ${used} min${auto?" · Auto-submitted (time up)":""}`;
   $("topics").innerHTML=Object.entries(tp).map(([t,[a,b]])=>`<tr><td>${t}</td><td style="text-align:right"><b>${a}</b> / ${b}</td></tr>`).join("");
+  sendResult({name:student.name,reg:student.id,branch:student.branch,score,raw,pct,grade,late,
+    submitted:submitted.toLocaleString("en-GB",{timeZone:"Asia/Colombo"}),used,auto,
+    topics:Object.entries(tp).map(([t,[a,b]])=>`${t}: ${a}/${b}`).join("; ")});
   const rv=$("review");rv.innerHTML="";
   shuffled.forEach((q,i)=>{const ok=answers[i]===q.ans;const d=document.createElement("div");d.className="rv "+(ok?"ok":"bad");
     const mine=answers[i]===null?"Not answered":LETTERS[answers[i]]+") "+q.opts[answers[i]];
@@ -293,6 +299,15 @@ function finish(auto){
     d.querySelector(".qt").textContent=q.text;d.querySelector(".m").textContent=mine;
     if(!ok)d.querySelector(".c").textContent=LETTERS[q.ans]+") "+q.opts[q.ans];
     rv.appendChild(d)});
+}
+function sendResult(data,tries=0){
+  const el=$("saved");el.style.color="var(--mut)";el.textContent="Sending your result to DMI…";
+  fetch(SUBMIT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})
+    .then(()=>{el.style.color="var(--ok)";el.textContent="✅ Result sent to DMI. You can close this page."})
+    .catch(()=>{if(tries<3){setTimeout(()=>sendResult(data,tries+1),3000)}else{el.style.color="var(--bad)";
+      el.innerHTML="";const t=document.createElement("span");t.textContent="⚠️ Could not send your result (check internet). Tap to try again.";
+      const btn=document.createElement("button");btn.textContent="Send again";btn.style.marginTop="8px";btn.onclick=()=>sendResult(data,0);
+      el.append(t,document.createElement("br"),btn)}});
 }
 let onlyWrong=false;
 $("onlyWrong").onclick=()=>{onlyWrong=!onlyWrong;document.querySelectorAll(".rv.ok").forEach(e=>e.style.display=onlyWrong?"none":"");
